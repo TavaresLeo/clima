@@ -1,5 +1,5 @@
 /* Clima — service worker */
-const ASSET_VERSION = '31';
+const ASSET_VERSION = '32';
 const VERSION = `clima-v${ASSET_VERSION}`;
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
@@ -143,6 +143,10 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (url.origin === self.location.origin) {
+    if (url.pathname.endsWith('/manifest.webmanifest')) {
+      event.respondWith(networkFirst(request));
+      return;
+    }
     event.respondWith(staleWhileRevalidate(request));
   }
 });

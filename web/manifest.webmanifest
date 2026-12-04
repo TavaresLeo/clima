@@ -4,6 +4,7 @@
   "description": "Clima agora e previsão de 5 dias, com um visual limpo e translúcido.",
   "lang": "pt-BR",
   "dir": "ltr",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

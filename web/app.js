@@ -1594,35 +1594,45 @@
   /* ---------- PWA ---------- */
 
   const packagedApp = location.protocol === 'file:' || location.hostname === 'clima.local';
-  if (!packagedApp && !document.querySelector('link[rel="manifest"]')) {
-    const manifest = document.createElement('link');
-    manifest.rel = 'manifest';
-    manifest.href = './manifest.webmanifest';
-    manifest.crossOrigin = 'use-credentials';
-    document.head.appendChild(manifest);
-  }
+  const standaloneApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
   if (!packagedApp && 'serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
+    const registerSw = () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    };
+    if (document.readyState === 'complete') registerSw();
+    else window.addEventListener('load', registerSw, { once: true });
   }
 
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
+    if (standaloneApp) return;
     installPrompt = event;
+    refs.install.disabled = false;
     refs.install.hidden = false;
   });
 
   refs.install.addEventListener('click', async () => {
-    if (!installPrompt) return;
-    installPrompt.prompt();
-    try {
-      await installPrompt.userChoice;
-    } catch (error) {
-      /* usuário pode fechar o diálogo */
-    }
+    const promptEvent = installPrompt;
+    if (!promptEvent) return;
     installPrompt = null;
-    refs.install.hidden = true;
+    refs.install.disabled = true;
+
+    try {
+      await promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        refs.install.hidden = true;
+        toast('Instalando Clima…');
+      } else {
+        refs.install.hidden = true;
+      }
+    } catch (error) {
+      refs.install.hidden = true;
+      toast('Não foi possível abrir a instalação agora.');
+    } finally {
+      refs.install.disabled = false;
+    }
   });
 
   window.addEventListener('appinstalled', () => {
