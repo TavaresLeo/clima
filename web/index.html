@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Clima — tempo leve</title>
+  <meta name="description" content="Clima agora e previsão de 5 dias, com visual limpo e translúcido.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080b14">
+
+  <link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Clima">
+
+  <link rel="stylesheet" href="./styles.css?v=31">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-base"></div>
+    <div class="bg-layer"></div>
+    <div class="bg-layer"></div>
+    <div class="bg-tint"></div>
+    <div class="bg-veil"></div>
+  </div>
+
+  <div class="app-shell" id="app">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="Clima, início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8.8" cy="8.8" r="2.5"/>
+            <path d="M8.8 3.4v1.2M3.4 8.8h1.2M4.7 4.7l.9.9M13 4.7l-.9.9"/>
+            <path d="M10.9 19.4h6.4a2.6 2.6 0 0 0 .2-5.1 3.7 3.7 0 0 0-6.9-.9 2.9 2.9 0 0 0 .3 6Z"/>
+          </svg>
+        </span>
+        <span class="brand-name">Clima</span>
+      </a>
+
+      <div class="search-wrap">
+        <form class="search" id="searchForm" role="search" autocomplete="off">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.3"/>
+            <path d="M15.7 15.7 20.3 20.3"/>
+          </svg>
+          <input
+            class="search-input"
+            id="searchInput"
+            type="search"
+            role="combobox"
+            placeholder="Buscar cidade"
+            aria-label="Buscar cidade"
+            aria-autocomplete="list"
+            aria-controls="suggestions"
+            aria-expanded="false"
+            spellcheck="false"
+            enterkeyhint="search"
+          >
+          <button class="btn-geo" id="geoBtn" type="button" aria-label="Usar minha localização" title="Usar minha localização">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="7.3"/>
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 2.6v3.1M12 18.3v3.1M2.6 12h3.1M18.3 12h3.1"/>
+            </svg>
+          </button>
+        </form>
+        <ul class="suggestions" id="suggestions" role="listbox" aria-label="Sugestões de cidades" hidden></ul>
+      </div>
+
+      <button class="btn-install" id="installBtn" type="button" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v10M8.2 10.4 12 14.2l3.8-3.8M5.5 18.6h13"/>
+        </svg>
+        <span>Instalar</span>
+      </button>
+    </header>
+
+    <nav class="favorites" id="favorites" aria-label="Cidades favoritas" hidden></nav>
+
+    <main class="content">
+      <section class="hero">
+        <article class="glass card-now">
+          <div class="place-row">
+            <img class="flag" id="flag" alt="" width="30" height="21" hidden>
+            <div class="place-text">
+              <h1 class="city" id="city">—</h1>
+              <p class="subtitle" id="subtitle">Buscando o tempo…</p>
+            </div>
+            <button class="fav-btn" id="favBtn" type="button" aria-pressed="false" aria-label="Salvar cidade nos favoritos" title="Salvar nos favoritos">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3.7l2.55 5.17 5.7.83-4.12 4.02.97 5.68L12 16.73l-5.1 2.67.97-5.68L3.75 9.7l5.7-.83Z"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="now-main">
+            <div class="temp-wrap">
+              <span class="temp" id="temp">--</span>
+              <span class="deg" aria-hidden="true">°</span>
+            </div>
+            <div class="now-side">
+              <span class="now-icon" id="nowIcon" aria-hidden="true"></span>
+              <p class="desc" id="desc">—</p>
+            </div>
+          </div>
+
+          <div class="hi-lo">
+            <span><span class="k">Máx</span> <b id="max">—</b></span>
+            <span class="dot" aria-hidden="true"></span>
+            <span><span class="k">Mín</span> <b id="min">—</b></span>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="feels" id="feels">Sensação —</span>
+          </div>
+        </article>
+
+        <div class="metrics">
+          <article class="glass metric">
+            <span class="metric-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3.4c3.1 3.5 5.2 6 5.2 8.5a5.2 5.2 0 1 1-10.4 0c0-2.5 2.1-5 5.2-8.5Z"/>
+                <path d="M9.6 13.6a2.4 2.4 0 0 0 2.4 2.4"/>
+              </svg>
+            </span>
+            <div class="metric-body">
+              <p class="metric-label">Umidade</p>
+              <p class="metric-value"><b id="humidity">--</b><span>%</span></p>
+              <p class="metric-note" id="humidityNote">Umidade relativa</p>
+            </div>
+          </article>
+
+          <article class="glass metric">
+            <span class="metric-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.4 8.4h11.2a2.8 2.8 0 1 0-2.8-2.8"/>
+                <path d="M3.4 13h15.2a2.8 2.8 0 1 1-2.8 2.8"/>
+                <path d="M3.4 17.6h7.6"/>
+              </svg>
+            </span>
+            <div class="metric-body">
+              <p class="metric-label">Vento</p>
+              <p class="metric-value"><b id="wind">--</b><span>km/h</span></p>
+              <p class="metric-note" id="windDir">—</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="glass hourly" aria-labelledby="hourlyTitle">
+        <div class="hourly-head">
+          <h2 class="hourly-title" id="hourlyTitle">Próximas 24 horas</h2>
+        </div>
+        <div class="hourly-scroll" id="hourlyScroll" role="list" aria-label="Previsão para as próximas 24 horas"></div>
+      </section>
+
+      <section class="glass forecast" id="forecast" data-open="true">
+        <button class="forecast-head" id="forecastToggle" type="button" aria-expanded="true" aria-controls="forecastBody">
+          <span class="forecast-title">Próximos 5 dias</span>
+          <span class="forecast-hint" id="forecastHint">Recolher</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9.5 6 6 6-6"/>
+          </svg>
+        </button>
+        <div class="collapse" id="forecastBody">
+          <div class="collapse-inner">
+            <ul class="days" id="days"></ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="credits">
+        <span id="updated">—</span>
+        <span class="stale-note" id="staleNote" hidden></span>
+        <button class="saved-link" id="savedBtn" type="button" aria-haspopup="dialog" aria-controls="savedSheet" aria-label="Ver cidades salvas (0)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6.6 4.5h10.8v15.2L12 15.8l-5.4 3.9Z"/>
+          </svg>
+          <span>Salvas</span>
+          <b id="savedCount">0</b>
+        </button>
+        <span>Dados <a href="https://open-meteo.com" target="_blank" rel="noreferrer">Open-Meteo</a> · Fotos <a href="https://commons.wikimedia.org" target="_blank" rel="noreferrer">Wikimedia</a></span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="sheet" id="savedSheet" role="dialog" aria-modal="true" aria-labelledby="savedTitle" hidden>
+    <div class="sheet-backdrop" id="savedBackdrop" aria-hidden="true"></div>
+    <section class="sheet-card glass" id="savedCard" tabindex="-1">
+      <header class="sheet-head">
+        <div class="sheet-heading">
+          <h2 class="sheet-title" id="savedTitle">Cidades salvas</h2>
+          <p class="sheet-sub" id="savedSub">—</p>
+        </div>
+        <button class="sheet-close" id="savedClose" type="button" aria-label="Fechar cidades salvas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M7 7l10 10M17 7 7 17"/>
+          </svg>
+        </button>
+      </header>
+      <p class="saved-empty" id="savedEmpty" hidden>Nenhuma cidade salva. Abra uma cidade com internet para poder voltar a ela offline.</p>
+      <ul class="saved-list" id="savedList" aria-label="Cidades com clima salvo"></ul>
+    </section>
+  </div>
+
+  <div class="auto-note" id="autoNote" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m5 12.5 4.2 4.2L19 7"/>
+    </svg>
+    <span>Atualizado agora</span>
+  </div>
+
+  <div class="pull" id="pull" aria-hidden="true">
+    <span class="pull-icon" id="pullIcon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 11a8 8 0 1 1-2.3-5.6" />
+        <path d="M20 4v7h-7" />
+      </svg>
+    </span>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">Ative o JavaScript para ver o clima.</p>
+  </noscript>
+
+  <script src="./app.js?v=31" defer></script>
+</body>
+</html>

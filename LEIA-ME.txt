@@ -1,0 +1,8 @@
+CLIMA — arquivos completos
+
+web/     = o app em si (HTML, CSS, JS, service worker, manifesto e icones)
+android/ = o codigo do APK (MainActivity.java + AndroidManifest.xml + icone)
+apk/     = o APK pronto para instalar no celular
+
+Para abrir no VSCode: Arquivo > Abrir Pasta e escolha a pasta onde extraiu este zip.
+Para ver o site: abra web/index.html no navegador.
